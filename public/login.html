@@ -1,0 +1,736 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>WordQuest - Login</title>
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+                body {
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    background: linear-gradient(135deg, #0f2847 0%, #1a3a5c 100%);
+                    min-height: 100vh;
+                    display: flex;
+                    flex-direction: column;
+                    overflow-x: hidden;
+                }
+
+                /* Animated Background */
+                body::before {
+                    content: '';
+                    position: fixed;
+                    width: 200%;
+                    height: 200%;
+                    top: -50%;
+                    left: -50%;
+                    z-index: 0;
+                    background:
+                        radial-gradient(circle at 20% 50%, rgba(94, 179, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(94, 179, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+                    animation: backgroundMove 20s ease-in-out infinite;
+                }
+
+                @keyframes backgroundMove {
+                    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+                    50% { transform: translate(-5%, -5%) rotate(5deg); }
+                }
+
+                nav, .container, .about-section, footer {
+                    position: relative;
+                    z-index: 1;
+                }
+
+                /* Navigation */
+                nav {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px 50px;
+                    color: white;
+                    animation: slideDown 0.8s ease-out;
+                }
+
+                @keyframes slideDown {
+                    from {
+                        opacity: 0;
+                        transform: translateY(-30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                .nav-links {
+                    display: flex;
+                    gap: 30px;
+                }
+
+                .nav-links a {
+                    color: white;
+                    text-decoration: none;
+                    font-size: 14px;
+                    transition: opacity 0.3s;
+                    cursor: pointer;
+                }
+
+                .nav-links a:hover {
+                    opacity: 0.8;
+                }
+
+                .logo {
+                    font-size: 20px;
+                    font-weight: bold;
+                }
+
+                .logo span {
+                    color: #5eb3f6;
+                }
+
+                /* Main Container */
+                .container {
+                    display: flex;
+                    justify-content: space-around;
+                    align-items: center;
+                    flex: 1;
+                    padding: 50px;
+                    max-width: 1400px;
+                    margin: 0 auto;
+                    width: 100%;
+                }
+
+                /* Left Section */
+                .left-section {
+                    color: white;
+                    max-width: 500px;
+                    animation: slideInLeft 1s ease-out;
+                }
+
+                @keyframes slideInLeft {
+                    from {
+                        opacity: 0;
+                        transform: translateX(-50px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                }
+
+                .left-section h1 {
+                    font-size: 48px;
+                    margin-bottom: 20px;
+                    line-height: 1.2;
+                }
+
+                .left-section h1 span {
+                    color: #5eb3f6;
+                    display: inline-block;
+                    animation: fadeInUp 1.2s ease-out 0.3s both;
+                }
+
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                .left-section p {
+                    font-size: 16px;
+                    line-height: 1.6;
+                    color: rgba(255, 255, 255, 0.9);
+                    animation: fadeInUp 1.2s ease-out 0.5s both;
+                }
+
+                /* Login Card */
+                .login-card {
+                    background: rgba(255, 255, 255, 0.95);
+                    border-radius: 20px;
+                    padding: 40px;
+                    width: 400px;
+                    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+                    animation: slideInRight 1s ease-out, float 3s ease-in-out 1s infinite;
+                    backdrop-filter: blur(10px);
+                }
+
+                @keyframes slideInRight {
+                    from {
+                        opacity: 0;
+                        transform: translateX(50px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                }
+
+                @keyframes float {
+                    0%, 100% {
+                        transform: translateY(0px);
+                    }
+                    50% {
+                        transform: translateY(-10px);
+                    }
+                }
+
+                .login-card h2 {
+                    text-align: center;
+                    color: #0f2847;
+                    margin-bottom: 30px;
+                    font-size: 28px;
+                    animation: fadeInUp 1.2s ease-out 0.3s both;
+                }
+
+                .input-group {
+                    margin-bottom: 20px;
+                    animation: fadeInUp 1.2s ease-out calc(0.5s + var(--delay)) both;
+                }
+
+                .input-group:nth-child(1) { --delay: 0s; }
+                .input-group:nth-child(2) { --delay: 0.1s; }
+
+                .input-group input {
+                    width: 100%;
+                    padding: 15px;
+                    border: 2px solid #e0e0e0;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    transition: all 0.3s ease;
+                }
+
+                .input-group input:focus {
+                    outline: none;
+                    border-color: #5eb3f6;
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(94, 179, 246, 0.2);
+                }
+
+                .input-group input:hover {
+                    border-color: #5eb3f6;
+                }
+
+                .button-group {
+                    display: flex;
+                    gap: 10px;
+                    margin-bottom: 20px;
+                    animation: fadeInUp 1.2s ease-out 0.7s both;
+                }
+
+                .btn {
+                    flex: 1;
+                    padding: 15px;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .btn::before {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: 0;
+                    height: 0;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.3);
+                    transform: translate(-50%, -50%);
+                    transition: width 0.6s, height 0.6s;
+                }
+
+                .btn:active::before {
+                    width: 300px;
+                    height: 300px;
+                }
+
+                .btn-login {
+                    background: #5eb3f6;
+                    color: white;
+                }
+
+                .btn-login:hover {
+                    background: #4a9fd9;
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(94, 179, 246, 0.4);
+                }
+
+                .btn-signup {
+                    background: white;
+                    color: #0f2847;
+                    border: 2px solid #0f2847;
+                }
+
+                .btn-signup:hover {
+                    background: #0f2847;
+                    color: white;
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(15, 40, 71, 0.3);
+                }
+
+                .divider {
+                    text-align: center;
+                    margin: 25px 0;
+                    position: relative;
+                    color: #999;
+                    font-size: 14px;
+                    animation: fadeInUp 1.2s ease-out 0.8s both;
+                }
+
+                .divider::before,
+                .divider::after {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    width: 45%;
+                    height: 1px;
+                    background: #e0e0e0;
+                }
+
+                .divider::before {
+                    left: 0;
+                }
+
+                .divider::after {
+                    right: 0;
+                }
+
+                .btn-google {
+                    width: 100%;
+                    padding: 15px;
+                    background: white;
+                    border: 2px solid #e0e0e0;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 10px;
+                    transition: all 0.3s ease;
+                    animation: fadeInUp 1.2s ease-out 0.9s both;
+                }
+
+                .btn-google:hover {
+                    border-color: #4285f4;
+                    box-shadow: 0 5px 15px rgba(66, 133, 244, 0.3);
+                    transform: translateY(-2px);
+                }
+
+                .btn-google:active {
+                    transform: translateY(0px);
+                }
+
+                .google-icon {
+                    width: 20px;
+                    height: 20px;
+                    animation: rotate 2s ease-in-out 2s infinite;
+                }
+
+                @keyframes rotate {
+                    0%, 100% { transform: rotate(0deg); }
+                    25% { transform: rotate(-10deg); }
+                    75% { transform: rotate(10deg); }
+                }
+
+                /* About Section */
+                .about-section {
+                    background: white;
+                    padding: 80px 50px;
+                    text-align: center;
+                }
+
+                .about-section h2 {
+                    font-size: 36px;
+                    color: #0f2847;
+                    margin-bottom: 20px;
+                }
+
+                .about-section p {
+                    font-size: 16px;
+                    color: #666;
+                    max-width: 800px;
+                    margin: 0 auto 50px;
+                    line-height: 1.6;
+                }
+
+                .features {
+                    display: flex;
+                    justify-content: center;
+                    gap: 30px;
+                    flex-wrap: wrap;
+                    max-width: 1200px;
+                    margin: 0 auto;
+                }
+
+                .feature-card {
+                    background: #0f2847;
+                    color: white;
+                    padding: 25px 30px;
+                    border-radius: 30px;
+                    max-width: 280px;
+                    text-align: left;
+                    display: flex;
+                    align-items: center;
+                    gap: 20px;
+                    transition: all 0.3s ease;
+                    animation: fadeInUp 1s ease-out calc(1s + var(--card-delay)) both;
+                }
+
+                .feature-card:nth-child(1) { --card-delay: 0s; }
+                .feature-card:nth-child(2) { --card-delay: 0.2s; }
+                .feature-card:nth-child(3) { --card-delay: 0.4s; }
+
+                .feature-card:hover {
+                    transform: translateY(-10px) scale(1.02);
+                    box-shadow: 0 10px 30px rgba(94, 179, 246, 0.3);
+                }
+
+                .feature-icon {
+                    width: 60px;
+                    height: 60px;
+                    background: white;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    font-size: 28px;
+                    transition: all 0.3s ease;
+                }
+
+                .feature-card:hover .feature-icon {
+                    transform: rotate(360deg) scale(1.1);
+                }
+
+                .feature-content h3 {
+                    font-size: 14px;
+                    margin-bottom: 5px;
+                    font-weight: 600;
+                }
+
+                .feature-content p {
+                    font-size: 12px;
+                    color: rgba(255, 255, 255, 0.85);
+                    line-height: 1.4;
+                    margin: 0;
+                }
+
+                /* Footer */
+                footer {
+                    background: linear-gradient(135deg, #0a1929 0%, #0f2847 100%);
+                    color: white;
+                    text-align: center;
+                    padding: 25px;
+                    font-size: 14px;
+                    border-top: 3px solid #5eb3f6;
+                }
+
+                /* Error Message */
+                .error-message {
+                    background: #fee;
+                    color: #c33;
+                    padding: 10px;
+                    border-radius: 5px;
+                    margin-bottom: 15px;
+                    font-size: 13px;
+                    display: none;
+                }
+
+                @media (max-width: 968px) {
+                    .container {
+                        flex-direction: column;
+                        gap: 50px;
+                    }
+
+                    .left-section {
+                        text-align: center;
+                    }
+
+                    .left-section h1 {
+                        font-size: 36px;
+                    }
+                }
+
+                @media (max-width: 480px) {
+                    nav {
+                        padding: 20px;
+                    }
+
+                    .container {
+                        padding: 30px 20px;
+                    }
+
+                    .login-card {
+                        width: 100%;
+                        padding: 30px 20px;
+                    }
+
+                    .about-section {
+                        padding: 50px 20px;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            <!-- Navigation -->
+            <nav>
+                <div class="nav-links">
+                    <a href="login.html">Home</a>
+                    <a href="#about">About</a>
+                </div>
+                <div class="logo">Word<span>Quest</span></div>
+            </nav>
+
+            <!-- Main Container -->
+            <div class="container">
+                <!-- Left Section -->
+                <div class="left-section">
+                    <h1>Welcome back to<br><span>WordQuest.</span></h1>
+                    <p>Continue your journey to master English vocabulary. Access your personalized learning experience, track your progress, and explore new words to expand your knowledge.</p>
+                </div>
+
+                <!-- Login Card -->
+                <div class="login-card">
+                    <h2>Login</h2>
+                    <div class="error-message" id="errorMessage"></div>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <input type="text" id="username" placeholder="Email/Username" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="password" placeholder="Password" required>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-login">Login</button>
+                            <button type="button" class="btn btn-signup" onclick="handleSignup()">Sign Up</button>
+                        </div>
+                    </form>
+
+                    <div class="divider">OR</div>
+
+                    <button class="btn-google" id="googleSignInBtn">
+                        <svg class="google-icon" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Continue with Google
+                    </button>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="about-section" id="about">
+                <h2>About Us</h2>
+                <p>This dictionary helps students learn English easily by giving quick meanings, pronunciations, synonyms and antonyms. It's perfect for schoolwork and daily learning—making vocabulary building simple, fast, and fun!</p>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <div class="feature-content">
+                            <h3>Quick and Easy Word Search</h3>
+                            <p>Instantly find meanings, pronunciations, synonyms, and antonyms.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-content">
+                            <h3>Perfect for Students</h3>
+                            <p>Helpful for schoolwork and daily learning activities.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <div class="feature-content">
+                            <h3>Learn Through Fun Quizzes</h3>
+                            <p>Test your knowledge and improve vocabulary while playing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                © 2025 Dictionary App | IT109 Project
+            </footer>
+
+            <!-- Google Sign-In Library -->
+            <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+            <script>
+                // Configuration - Replace with your actual Google Client ID
+                const GOOGLE_CLIENT_ID = '1019833797444-thtjlll3t36smd6292ibv0nlkr1qhne7.apps.googleusercontent.com';
+
+                // Initialize Google Sign-In when the page loads
+                window.onload = function() {
+                    initializeGoogleSignIn();
+                };
+
+                function initializeGoogleSignIn() {
+                    if (typeof google !== 'undefined') {
+                        google.accounts.id.initialize({
+                            client_id: GOOGLE_CLIENT_ID,
+                            callback: handleCredentialResponse,
+                            auto_select: false,
+                            cancel_on_tap_outside: true
+                        });
+
+                        // Render the Google Sign-In button
+                        google.accounts.id.renderButton(
+                            document.getElementById('googleSignInBtn'),
+                            {
+                                theme: 'outline',
+                                size: 'large',
+                                width: '100%',
+                                text: 'continue_with',
+                                shape: 'rectangular'
+                            }
+                        );
+                    }
+                }
+
+                // Regular login handler
+   document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    if (!email || !password) {
+        showError("Please enter both email and password");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            showError(data.error || "Login failed");
+            return;
+        }
+
+        // SAVE REAL DATABASE USER
+        localStorage.setItem("user", JSON.stringify({
+            id: data.user.id,
+            name: data.user.name,
+            username: data.user.username,
+            email: data.user.email,   // REAL EMAIL
+            loginMethod: "manual"
+        }));
+
+        alert("Login successful!");
+        window.location.href = "dictionary.html";
+
+    } catch (err) {
+        showError("Network error");
+    }
+});
+
+
+
+
+                // Google Sign-In callback
+                function handleCredentialResponse(response) {
+                    console.log('Google Sign-In Response:', response);
+
+                    try {
+                        // Decode JWT token to get user info
+                        const userInfo = parseJwt(response.credential);
+                        console.log('User Info:', userInfo);
+
+                        if (userInfo) {
+                            // Store user information
+                            localStorage.setItem('user', JSON.stringify({
+                                name: userInfo.name,
+                                email: userInfo.email,
+                                picture: userInfo.picture,
+                                loginMethod: 'google'
+                            }));
+
+                            // Show success message
+                            alert(`Welcome back, ${userInfo.name}!`);
+
+                            // Redirect to dictionary page
+                            window.location.href = 'dictionary.html';
+                        } else {
+                            showError('Error processing Google Sign-In. Please try again.');
+                        }
+                    } catch (error) {
+                        console.error('Error processing Google Sign-In:', error);
+                        showError('Error signing in with Google. Please try again.');
+                    }
+                }
+
+                // Helper function to decode JWT token
+                function parseJwt(token) {
+                    try {
+                        const base64Url = token.split('.')[1];
+                        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                        const jsonPayload = decodeURIComponent(
+                            atob(base64)
+                                .split('')
+                                .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                                .join('')
+                        );
+                        return JSON.parse(jsonPayload);
+                    } catch (e) {
+                        console.error('Error parsing JWT:', e);
+                        return null;
+                    }
+                }
+
+                // Show error message
+                function showError(message) {
+                    const errorDiv = document.getElementById('errorMessage');
+                    errorDiv.textContent = message;
+                    errorDiv.style.display = 'block';
+                    setTimeout(() => {
+                        errorDiv.style.display = 'none';
+                    }, 5000);
+                }
+
+                function handleSignup() {
+                    window.location.href = 'signup.html';
+                }
+
+                // Smooth scroll for anchor links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            </script>
+        </body>
+        </html>

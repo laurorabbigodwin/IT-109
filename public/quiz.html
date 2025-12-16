@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordQuest - Quiz Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8c 100%);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c5d4e6;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links a.active {
+            color: white;
+            font-weight: 600;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo span {
+            color: #5ba3f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .question-counter {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .score {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #5eb3f6;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #1e3a5f;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .difficulty-badge.beginner {
+            background: #27ae60;
+        }
+
+        .difficulty-badge.intermediate {
+            background: #f39c12;
+        }
+
+        .difficulty-badge.advanced {
+            background: #e74c3c;
+        }
+
+        .question-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .option:hover {
+            border-color: #5eb3f6;
+            background: #f8f9fa;
+        }
+
+        .option.selected {
+            border-color: #5eb3f6;
+            background: #e3f2fd;
+        }
+
+        .option.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            background: #1e3a5f;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: #4caf50;
+        }
+
+        .option.incorrect .option-letter {
+            background: #f44336;
+        }
+
+        .option-text {
+            flex: 1;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-skip {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-skip:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-next {
+            background: #1e3a5f;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-next:hover {
+            background: #2d5a8c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 58, 95, 0.3);
+        }
+
+        .btn-next:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-card {
+            text-align: center;
+        }
+
+        .results-title {
+            font-size: 32px;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+        }
+
+        .results-score {
+            font-size: 48px;
+            color: #5eb3f6;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .results-message {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .btn-restart {
+            background: #5eb3f6;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-restart:hover {
+            background: #4a9fd9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(94, 179, 246, 0.4);
+        }
+
+        .shuffle-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 12px;
+            color: #999;
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 25px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+
+            .quiz-card {
+                padding: 25px;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .btn-next {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-links">
+            <a href="dictionary.html">Dictionary</a>
+            <a href="quiz.html" class="active">Quiz Game</a>
+            <a href="progress.html">Progress</a>
+        </div>
+        <div class="logo">Word<span>Quest</span></div>
+    </nav>
+
+    <div class="container">
+        <div class="quiz-header">
+            <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            <div class="score">Score: <span id="score">0</span>/<span id="totalScore">0</span></div>
+        </div>
+
+        <div class="quiz-card" id="quizCard" style="position: relative;">
+            <div class="shuffle-indicator">🔀 Randomized</div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 10%"></div>
+            </div>
+
+            <div class="difficulty-badge" id="difficultyBadge">Intermediate</div>
+
+            <div class="question-text" id="questionText">
+                What is the definition of "diligence"?
+            </div>
+
+            <div class="options-container" id="optionsContainer"></div>
+
+            <div class="button-container">
+                <button class="btn btn-skip" onclick="skipQuestion()">Skip</button>
+                <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Expanded quiz data bank with proper difficulty levels
+        const allQuizData = [
+            // Beginner Level
+            {
+                word: "happy",
+                question: 'What is the definition of "happy"?',
+                options: [
+                    "Feeling or showing pleasure or contentment",
+                    "Feeling sad or upset",
+                    "Feeling angry or annoyed",
+                    "Feeling tired or sleepy"
+                ],
+                correct: 0,
+                difficulty: "Beginner"
+            },
+            {
+                word: "quick",
+                question: 'What is the definition of "quick"?',
+                options: [
+                    "Very slow and careful",
+                    "Moving fast or doing something in a short time",
+                    "Very large in size",
+                    "Very small and tiny"
+                ],
+                correct: 1,
+                difficulty: "Beginner"
+            },
+            {
+                word: "honest",
+                question: 'What is the definition of "honest"?',
+                options: [
+                    "Free of deceit; truthful and sincere",
+                    "Dishonest and untrustworthy",
+                    "Lazy and unmotivated",
+                    "Angry and aggressive"
+                ],
+                correct: 0,
+                difficulty: "Beginner"
+            },
+            {
+                word: "brave",
+                question: 'What is the definition of "brave"?',
+                options: [
+                    "Fearful and scared",
+                    "Ready to face danger; showing courage",
+                    "Lazy and inactive",
+                    "Quiet and shy"
+                ],
+                correct: 1,
+                difficulty: "Beginner"
+            },
+            {
+                word: "kind",
+                question: 'What is the definition of "kind"?',
+                options: [
+                    "Mean and cruel",
+                    "Having a friendly and generous nature",
+                    "Angry and hostile",
+                    "Sad and depressed"
+                ],
+                correct: 1,
+                difficulty: "Beginner"
+            },
+            // Intermediate Level
+            {
+                word: "diligent",
+                question: 'What is the definition of "diligent"?',
+                options: [
+                    "Showing great attention to detail; very careful and precise",
+                    "Truthful and straightforward; frank",
+                    "Fluent or persuasive in speaking or writing",
+                    "Dealing with things sensibly and realistically"
+                ],
+                correct: 0,
+                difficulty: "Intermediate"
+            },
+            {
+                word: "resilient",
+                question: 'What is the definition of "resilient"?',
+                options: [
+                    "Able to recover quickly from difficulties",
+                    "Lacking enthusiasm and determination",
+                    "Showing a lack of respect",
+                    "Unable to be trusted"
+                ],
+                correct: 0,
+                difficulty: "Intermediate"
+            },
+            {
+                word: "benevolent",
+                question: 'What is the definition of "benevolent"?',
+                options: [
+                    "Well meaning and kindly",
+                    "Cruel and harmful",
+                    "Lazy and unmotivated",
+                    "Dishonest and deceitful"
+                ],
+                correct: 0,
+                difficulty: "Intermediate"
+            },
+            {
+                word: "candid",
+                question: 'What is the definition of "candid"?',
+                options: [
+                    "Secretive and mysterious",
+                    "Truthful and straightforward; frank",
+                    "Angry and aggressive",
+                    "Sad and depressed"
+                ],
+                correct: 1,
+                difficulty: "Intermediate"
+            },
+            {
+                word: "prudent",
+                question: 'What is the definition of "prudent"?',
+                options: [
+                    "Reckless and impulsive",
+                    "Acting with care and thought for the future",
+                    "Lazy and unmotivated",
+                    "Dishonest and untrustworthy"
+                ],
+                correct: 1,
+                difficulty: "Intermediate"
+            },
+            {
+                word: "pragmatic",
+                question: 'What is the definition of "pragmatic"?',
+                options: [
+                    "Idealistic and unrealistic",
+                    "Dealing with things practically and realistically",
+                    "Emotional and sensitive",
+                    "Complicated and confusing"
+                ],
+                correct: 1,
+                difficulty: "Intermediate"
+            },
+            {
+                word: "zealous",
+                question: 'What is the definition of "zealous"?',
+                options: [
+                    "Lazy and unmotivated",
+                    "Having great energy or enthusiasm",
+                    "Calm and peaceful",
+                    "Uncertain and doubtful"
+                ],
+                correct: 1,
+                difficulty: "Intermediate"
+            },
+            // Advanced Level
+            {
+                word: "eloquent",
+                question: 'What is the definition of "eloquent"?',
+                options: [
+                    "Lacking knowledge or awareness",
+                    "Fluent or persuasive in speaking or writing",
+                    "Having a harmful effect",
+                    "Showing a lack of courage"
+                ],
+                correct: 1,
+                difficulty: "Advanced"
+            },
+            {
+                word: "ambiguous",
+                question: 'What is the definition of "ambiguous"?',
+                options: [
+                    "Clear and easy to understand",
+                    "Open to more than one interpretation; not clear",
+                    "Extremely angry or hostile",
+                    "Showing great enthusiasm"
+                ],
+                correct: 1,
+                difficulty: "Advanced"
+            },
+            {
+                word: "meticulous",
+                question: 'What is the definition of "meticulous"?',
+                options: [
+                    "Careless and disorganized",
+                    "Very large in size or extent",
+                    "Showing great attention to detail; very careful",
+                    "Lasting for a very short time"
+                ],
+                correct: 2,
+                difficulty: "Advanced"
+            },
+            {
+                word: "tenacious",
+                question: 'What is the definition of "tenacious"?',
+                options: [
+                    "Giving up easily",
+                    "Keeping a firm hold; persistent",
+                    "Moving quickly and easily",
+                    "Speaking quietly and gently"
+                ],
+                correct: 1,
+                difficulty: "Advanced"
+            },
+            {
+                word: "gregarious",
+                question: 'What is the definition of "gregarious"?',
+                options: [
+                    "Preferring to be alone",
+                    "Fond of company; sociable",
+                    "Angry and hostile",
+                    "Slow and deliberate"
+                ],
+                correct: 1,
+                difficulty: "Advanced"
+            },
+            {
+                word: "ubiquitous",
+                question: 'What is the definition of "ubiquitous"?',
+                options: [
+                    "Rare and hard to find",
+                    "Present everywhere; widespread",
+                    "Ancient and outdated",
+                    "Expensive and luxurious"
+                ],
+                correct: 1,
+                difficulty: "Advanced"
+            },
+            {
+                word: "ephemeral",
+                question: 'What is the definition of "ephemeral"?',
+                options: [
+                    "Lasting for a very short time",
+                    "Permanent and unchanging",
+                    "Large and impressive",
+                    "Difficult to understand"
+                ],
+                correct: 0,
+                difficulty: "Advanced"
+            },
+            {
+                word: "verbose",
+                question: 'What is the definition of "verbose"?',
+                options: [
+                    "Brief and concise",
+                    "Using more words than needed",
+                    "Quiet and reserved",
+                    "Clear and straightforward"
+                ],
+                correct: 1,
+                difficulty: "Advanced"
+            }
+        ];
+
+        let quizData = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let answered = false;
+        let difficultyStats = {
+            Beginner: { correct: 0, total: 0 },
+            Intermediate: { correct: 0, total: 0 },
+            Advanced: { correct: 0, total: 0 }
+        };
+
+        // Fisher-Yates shuffle algorithm
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Shuffle options for a question
+        function shuffleOptions(question) {
+            const optionsWithIndex = question.options.map((opt, idx) => ({
+                text: opt,
+                originalIndex: idx
+            }));
+
+            const shuffled = shuffleArray(optionsWithIndex);
+
+            return {
+                ...question,
+                options: shuffled.map(opt => opt.text),
+                correct: shuffled.findIndex(opt => opt.originalIndex === question.correct)
+            };
+        }
+
+        // Initialize quiz with randomization
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            difficultyStats = {
+                Beginner: { correct: 0, total: 0 },
+                Intermediate: { correct: 0, total: 0 },
+                Advanced: { correct: 0, total: 0 }
+            };
+
+            // Shuffle questions
+            quizData = shuffleArray(allQuizData).slice(0, 10);
+
+            // Shuffle options for each question
+            quizData = quizData.map(q => shuffleOptions(q));
+
+            loadQuestion();
+        }
+
+        // Load current question
+        function loadQuestion() {
+            const question = quizData[currentQuestionIndex];
+
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = quizData.length;
+            document.getElementById('score').textContent = score;
+            document.getElementById('totalScore').textContent = currentQuestionIndex;
+
+            const badge = document.getElementById('difficultyBadge');
+            badge.textContent = question.difficulty;
+            badge.className = 'difficulty-badge ' + question.difficulty.toLowerCase();
+
+            document.getElementById('questionText').textContent = question.question;
+
+            const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectOption(index);
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            selectedOption = null;
+            answered = false;
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        // Select option
+        function selectOption(index) {
+            if (answered) return;
+
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+
+            selectedOption = index;
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        // Check answer
+        function checkAnswer() {
+            if (answered) return;
+
+            answered = true;
+            const question = quizData[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+
+            // Track difficulty stats
+            difficultyStats[question.difficulty].total++;
+
+            options.forEach((opt, index) => {
+                opt.classList.add('disabled');
+                if (index === question.correct) {
+                    opt.classList.add('correct');
+                } else if (index === selectedOption) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            if (selectedOption === question.correct) {
+                score++;
+                difficultyStats[question.difficulty].correct++;
+                document.getElementById('score').textContent = score;
+            }
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (!answered) {
+                checkAnswer();
+                document.getElementById('nextBtn').textContent = 'Next Question';
+                return;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex >= quizData.length) {
+                showResults();
+            } else {
+                loadQuestion();
+                document.getElementById('nextBtn').textContent = 'Next Question';
+            }
+        }
+
+        // Skip question
+        function skipQuestion() {
+            // Track skipped questions in difficulty stats
+            const question = quizData[currentQuestionIndex];
+            difficultyStats[question.difficulty].total++;
+
+            currentQuestionIndex++;
+            document.getElementById('totalScore').textContent = currentQuestionIndex;
+
+            if (currentQuestionIndex >= quizData.length) {
+                showResults();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        // Show results
+        function showResults() {
+            const percentage = Math.round((score / quizData.length) * 100);
+            let message = '';
+
+            if (percentage >= 80) {
+                message = 'Excellent! You have a great vocabulary! 🎉';
+            } else if (percentage >= 60) {
+                message = 'Good job! Keep practicing to improve. 👍';
+            } else if (percentage >= 40) {
+                message = 'Not bad! There\'s room for improvement. 📚';
+            } else {
+                message = 'Keep learning! Practice makes perfect. 💪';
+            }
+
+            document.getElementById('quizCard').innerHTML = `
+                <div class="results-card">
+                    <h1 class="results-title">Quiz Complete!</h1>
+                    <div class="results-score">${score}/${quizData.length}</div>
+                    <div class="results-message">${message}</div>
+                    <button class="btn-restart" onclick="restartQuiz()">New Quiz</button>
+                    <button class="btn-restart" onclick="goToDictionary()" style="background: #2d5a8c; margin-left: 10px;">Go to Dictionary</button>
+                </div>
+            `;
+
+            saveQuizResult(percentage);
+        }
+
+        // Save quiz result with difficulty breakdown
+        function saveQuizResult(percentage) {
+            const quizHistory = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+
+            const quizResult = {
+                date: new Date().toISOString(),
+                score: percentage,
+                totalQuestions: quizData.length,
+                correctAnswers: score,
+                difficultyBreakdown: {
+                    beginner: {
+                        correct: difficultyStats.Beginner.correct,
+                        total: difficultyStats.Beginner.total
+                    },
+                    intermediate: {
+                        correct: difficultyStats.Intermediate.correct,
+                        total: difficultyStats.Intermediate.total
+                    },
+                    advanced: {
+                        correct: difficultyStats.Advanced.correct,
+                        total: difficultyStats.Advanced.total
+                    }
+                }
+            };
+
+            quizHistory.push(quizResult);
+            localStorage.setItem('quizHistory', JSON.stringify(quizHistory));
+
+            console.log('Quiz result saved:', quizResult);
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            location.reload();
+        }
+
+        // Navigation
+        function goToDictionary() {
+            window.location.href = 'dictionary.html';
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            initQuiz();
+        };
+    </script>
+</body>
+</html>

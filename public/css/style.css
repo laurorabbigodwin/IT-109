@@ -1,0 +1,13 @@
+* { box-sizing: border-box; margin:0; padding:0; font-family: "Segoe UI", Arial, sans-serif; }
+body { background: #f0f2f5; display:flex; align-items:center; justify-content:center; height:100vh; }
+.login-container { background:#fff; width:360px; padding:26px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.08); }
+h2 { text-align:center; margin-bottom:18px; color:#222; }
+label { display:block; margin-bottom:6px; font-weight:600; font-size:14px; color:#333; }
+input[type="email"], input[type="password"] { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; margin-bottom:12px; }
+.password-wrapper { position:relative; }
+.toggle-btn { position:absolute; right:8px; top:8px; padding:6px 8px; border-radius:6px; border:none; background:#eee; cursor:pointer; }
+.remember { display:flex; align-items:center; gap:8px; font-weight:400; margin-bottom:12px; }
+.btn-primary { width:100%; padding:12px; border-radius:8px; border:none; background:#0066ff; color:#fff; font-weight:700; cursor:pointer; }
+.btn-primary:hover { background:#0052cc; }
+.error { background:#fff3f2; color:#b00020; padding:8px 10px; border-radius:8px; margin-bottom:12px; }
+.note { color:#6b7280; font-size:13px; text-align:center; margin-top:12px; }
